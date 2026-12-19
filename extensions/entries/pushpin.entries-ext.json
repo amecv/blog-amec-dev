@@ -3,7 +3,7 @@
   "id": "ext-pushpin",
   "name": "Pushpin Blog",
   "description": "Publish, sync, promote, and manage Markdown entries directly on your Pushpin blog.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "author": "@amecv",
   "css": "",
   "templates": [
@@ -101,7 +101,49 @@
       "matchMode": "any",
       "match": {
         "frontmatter": {
-          "pushpin_status": ["published", "unlisted"]
+          "pushpin_status": "published"
+        }
+      },
+      "icon": {
+        "viewBox": "0 0 16 16",
+        "paths": [
+          "M5 2h6",
+          "M6 2v4l-2 3h8l-2-3V2",
+          "M8 9v5"
+        ]
+      },
+      "actions": [
+        {
+          "label": "Sync",
+          "commandId": "cmd-pushpin-publish",
+          "placement": "both"
+        },
+        {
+          "label": "Copy URL",
+          "commandId": "cmd-pushpin-copy-url",
+          "placement": "both"
+        },
+        {
+          "label": "Unlist",
+          "commandId": "cmd-pushpin-unlist",
+          "placement": "editor"
+        },
+        {
+          "label": "Remove",
+          "commandId": "cmd-pushpin-delete",
+          "placement": "editor"
+        }
+      ]
+    },
+    {
+      "id": "pushpin-unlisted",
+      "label": "Pushpin · Unlisted",
+      "enabled": true,
+      "priority": 21,
+      "matchMode": "any",
+      "match": {
+        "frontmatter": {
+          "pushpin_status": "unlisted"
         }
       },
       "icon": {
