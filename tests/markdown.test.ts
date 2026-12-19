@@ -178,4 +178,18 @@ See [Archive](/archive), [**bold** link](https://example.com), and [Download pho
     expect(clean).toContain('<details open>');
     expect(clean).toContain('<summary>More</summary>');
   });
+
+  it('supports explicit type override via frontmatter and query overrides', () => {
+    const titledNote = resolvePostMetadata('---\ntitle: Quick Thought\ntype: note\n---\nBody');
+    expect(titledNote.kind).toBe('note');
+    expect(titledNote.title).toBe('Quick Thought');
+
+    const untitledArticle = resolvePostMetadata('Just text', { type: 'article' });
+    expect(untitledArticle.kind).toBe('article');
+
+    const overrideWins = resolvePostMetadata('---\ntype: note\n---\n# Now', { type: 'page' });
+    expect(overrideWins.kind).toBe('page');
+
+    expect(() => resolvePostMetadata('---\ntype: invalid\n---\nHello')).toThrow(/Invalid post type/);
+  });
 });

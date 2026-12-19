@@ -30,6 +30,7 @@ export interface MetadataOverrides {
   date?: string | number;
   unlisted?: boolean | string;
   visibility?: string;
+  type?: string;
   page?: boolean | string;
   css?: string;
 }
@@ -203,6 +204,19 @@ export function validateExplicitSlug(rawSlug: string): string {
   return cleaned;
 }
 
+function parsePostType(value: unknown): PostKind | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== 'string') {
+    throw new ValidationError('Post "type" must be "article", "note", or "page"');
+  }
+  const normalized = value.trim().toLowerCase();
+  if (!normalized) return undefined;
+  if (normalized === 'article' || normalized === 'note' || normalized === 'page') {
+    return normalized;
+  }
+  throw new ValidationError(`Invalid post type "${value}" (expected "article", "note", or "page")`);
+}
+
 export function resolvePostMetadata(
   rawMarkdown: string,
   overrides: MetadataOverrides = {},
@@ -218,12 +232,13 @@ export function resolvePostMetadata(
     typeof overrides.title === 'string' && overrides.title.trim() ? overrides.title.trim() : undefined;
   const title = overrideTitle !== undefined ? overrideTitle : fmTitle ?? h1Title;
 
-  // Page flag
+  // Type override: ?type= > frontmatter type: > page flag > auto (title ? article : note)
+  const explicitType = parsePostType(overrides.type) ?? parsePostType(fm.type);
   const overridePage = parseBool(overrides.page);
   const fmPage = parseBool(fm.page);
   const isPage = overridePage !== undefined ? overridePage : fmPage ?? false;
 
-  const kind: PostKind = isPage ? 'page' : title ? 'article' : 'note';
+  const kind: PostKind = explicitType ?? (isPage ? 'page' : title ? 'article' : 'note');
 
   // Visibility: unlisted > visibility > published
   let visibility: PostVisibility = 'published';
