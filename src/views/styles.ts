@@ -2,112 +2,60 @@ export const BASE_CSS = `
 :root {
   color-scheme: dark;
 
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --surface-2: #1c1c1c;
-  --surface-hover: #242424;
-  --header-bg: rgba(10, 10, 10, 0.88);
-  --code-bg: rgba(255, 255, 255, 0.05);
+  --bg: #101114;
+  --surface: #16181d;
+  --surface-2: #1e2128;
+  --surface-hover: #252932;
+  --header-bg: rgba(16, 17, 20, 0.85);
+  --code-bg: rgba(236, 240, 248, 0.045);
 
-  --border: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --dot-color: transparent;
+  --border: rgba(236, 240, 248, 0.085);
+  --border-strong: rgba(236, 240, 248, 0.16);
+  --dot-color: rgba(232, 238, 248, 0.09);
 
-  --fg: #fafafa;
-  --muted: #a1a1aa;
-  --faint: #71717a;
+  --fg: #f2f4f7;
+  --muted: #9ba1ac;
+  --faint: #6e7582;
 
-  --pin-red: #ffffff;
-  --pin-red-bright: #ffffff;
-  --pin-red-solid: #e4e4e7;
+  --pin-red: #ffc359;
+  --pin-red-bright: #ffd480;
+  --pin-red-solid: #d99a2b;
   --heading-accent: var(--fg);
 
-  --pin-surface: var(--surface);
-  --pin-border: var(--border-strong);
-  --pin-pill-bg: rgba(255, 255, 255, 0.06);
-  --pin-pill-bg-hover: rgba(255, 255, 255, 0.12);
-  --pin-pill-border: var(--border);
-  --pin-pill-border-hover: var(--border-strong);
+  --pin-surface: color-mix(in srgb, var(--pin-red) 7%, var(--surface));
+  --pin-border: rgba(255, 195, 89, 0.34);
+  --pin-pill-bg: rgba(255, 195, 89, 0.12);
+  --pin-pill-bg-hover: rgba(255, 195, 89, 0.20);
+  --pin-pill-border: rgba(255, 195, 89, 0.34);
+  --pin-pill-border-hover: rgba(255, 195, 89, 0.52);
 
-  --accent: #ffffff;
-  --accent-ink: #0a0a0a;
-  --accent-hover: #e4e4e7;
-  --link: #fafafa;
-  --selection-bg: rgba(255, 255, 255, 0.20);
-  --focus-ring: rgba(255, 255, 255, 0.50);
+  --accent: #ffc359;
+  --accent-ink: #101114;
+  --accent-hover: #ffd480;
+  --link: #ffc359;
+  --selection-bg: rgba(245, 194, 107, 0.24);
+  --focus-ring: rgba(255, 195, 89, 0.65);
 
-  --banner-bg: rgba(255, 255, 255, 0.06);
-  --banner-fg: #fafafa;
-  --banner-border: rgba(255, 255, 255, 0.22);
+  --banner-bg: rgba(255, 195, 89, 0.10);
+  --banner-fg: #ffc359;
+  --banner-border: rgba(255, 195, 89, 0.34);
   --danger: #fca5a5;
   --danger-bg: rgba(239, 68, 68, 0.12);
   --danger-border: rgba(239, 68, 68, 0.32);
 
-  --btn-highlight: rgba(255, 255, 255, 0.10);
-  --btn-edge: #000000;
+  --btn-highlight: rgba(240, 245, 255, 0.11);
+  --btn-edge: #07080a;
   --btn-shadow: rgba(0, 0, 0, 0.35);
   --btn-press-inset: rgba(0, 0, 0, 0.45);
 
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-brand: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: "Bricolage Grotesque", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-brand: "Maple Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Maple Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --max-width: 66ch;
-  --radius: 8px;
+  --max-width: 68ch;
+  --radius: 10px;
   --radius-sm: 6px;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-
-    --bg: #ffffff;
-    --surface: #f5f5f5;
-    --surface-2: #eaeaea;
-    --surface-hover: #e4e4e7;
-    --header-bg: rgba(255, 255, 255, 0.90);
-    --code-bg: rgba(0, 0, 0, 0.045);
-
-    --border: rgba(0, 0, 0, 0.10);
-    --border-strong: rgba(0, 0, 0, 0.22);
-    --dot-color: transparent;
-
-    --fg: #0a0a0a;
-    --muted: #52525b;
-    --faint: #71717a;
-
-    --pin-red: #0a0a0a;
-    --pin-red-bright: #0a0a0a;
-    --pin-red-solid: #27272a;
-    --heading-accent: var(--fg);
-
-    --pin-surface: var(--surface);
-    --pin-border: var(--border-strong);
-    --pin-pill-bg: rgba(0, 0, 0, 0.04);
-    --pin-pill-bg-hover: rgba(0, 0, 0, 0.08);
-    --pin-pill-border: var(--border);
-    --pin-pill-border-hover: var(--border-strong);
-
-    --accent: #0a0a0a;
-    --accent-ink: #ffffff;
-    --accent-hover: #27272a;
-    --link: #0a0a0a;
-    --selection-bg: rgba(0, 0, 0, 0.12);
-    --focus-ring: rgba(0, 0, 0, 0.45);
-
-    --banner-bg: rgba(0, 0, 0, 0.04);
-    --banner-fg: #0a0a0a;
-    --banner-border: rgba(0, 0, 0, 0.18);
-    --danger: #b91c1c;
-    --danger-bg: rgba(220, 38, 38, 0.08);
-    --danger-border: rgba(220, 38, 38, 0.28);
-
-    --btn-highlight: rgba(255, 255, 255, 0.65);
-    --btn-edge: rgba(0, 0, 0, 0.22);
-    --btn-shadow: rgba(0, 0, 0, 0.10);
-    --btn-press-inset: rgba(0, 0, 0, 0.14);
-  }
 }
 
 *, *::before, *::after {
@@ -133,6 +81,11 @@ body {
   margin: 0;
   padding: 2.25rem 1.25rem 4rem;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 65% 280px at 50% 0%, color-mix(in srgb, var(--pin-red) 10%, transparent), transparent 72%),
+    radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 100% 320px, 24px 24px;
+  background-repeat: no-repeat, repeat;
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 1.03rem;
@@ -185,10 +138,10 @@ header.site-header {
   display: inline-flex;
   width: 24px;
   height: 24px;
-  border-radius: 5px;
+  border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  background: #0a0a0a;
+  background: #101114;
   flex-shrink: 0;
 }
 
@@ -261,10 +214,10 @@ main > h2 {
 .feed-item-title {
   margin: 0 0 0.35rem;
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .feed-item-title a {
@@ -346,8 +299,8 @@ main > h2 {
 article.post-single h1.post-title {
   margin: 0 0 0.55rem;
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.15rem, 4.4vw, 2.95rem);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.6vw, 2.45rem);
   line-height: 1.18;
   letter-spacing: -0.025em;
 }

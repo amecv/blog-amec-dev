@@ -289,7 +289,7 @@ Super secret cardamom blend.`
     expect(iconRes.headers.get('Content-Type')).toContain('image/svg+xml');
     const iconSvg = await iconRes.text();
     expect(iconSvg).toContain('shape-rendering="crispEdges"');
-    expect(iconSvg).toContain('#ffffff');
+    expect(iconSvg).toContain('#ffc359');
 
     const favRes = await app.request('/favicon.ico', {}, env);
     expect(favRes.status).toBe(302);
@@ -300,10 +300,10 @@ Super secret cardamom blend.`
     const homeHtml = await homeRes.text();
     expect(homeHtml).toContain('<link rel="icon" type="image/svg+xml" href="/icon.svg"');
     expect(homeHtml).toContain('class="site-mark"');
-    expect(homeHtml).toContain('Instrument+Sans');
-    expect(homeHtml).toContain('Instrument+Serif');
-    expect(homeHtml).toContain('--bg: #0a0a0a');
-    expect(homeHtml).toContain('--fg: #fafafa');
+    expect(homeHtml).toContain('Bricolage+Grotesque');
+    expect(homeHtml).toContain('maple-mono');
+    expect(homeHtml).toContain('--bg: #101114');
+    expect(homeHtml).toContain('--pin-red: #ffc359');
 
     const { env: noIconEnv } = createTestEnv({ SHOW_BRAND_ICON: 'false' });
     const noIconHtml = await (await app.request('/', {}, noIconEnv)).text();

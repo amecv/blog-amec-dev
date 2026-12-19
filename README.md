@@ -1,22 +1,18 @@
 # Pushpin
 
-**An HTTP publishing endpoint for your Markdown files.** `POST` a `.md` file — along with its local images — from your notes app, editor, terminal, or `curl`, and it's live on Cloudflare Workers in milliseconds. No Git commits, no static build waits, no VPS to babysit.
+An API-first, minimal Markdown blogging platform built on Cloudflare Workers, D1 (SQLite + FTS5), and R2. Clone, deploy to your own Cloudflare account, and publish titled articles, untitled short notes, and static pages with a single HTTP `POST`.
 
-Built on Cloudflare Workers, D1 (SQLite + FTS5), and R2 so you can clone, deploy to your own Cloudflare account on the free tier, and own the code and templates outright.
+## Features
 
-## Why Pushpin?
-
-- **Atomic Markdown + local media in one `POST`:** Send raw `text/markdown` or `multipart/form-data` with relative image/audio/video paths (`./assets/photo.webp`). Pushpin uploads assets to content-addressed R2 storage and rewrites links automatically — no separate media upload step and no JSON-escaping Markdown.
-- **Built as a publishing target:** Designed to receive posts from local-first notes apps (like Entries), editors, Shortcuts, scripts, CI pipelines, or AI agents using scoped, revocable Bearer tokens (`mb_...`).
-- **Headless-first, zero-VPS:** Runs on Cloudflare's free tier with no Docker or server maintenance. Turn `/admin` completely off (`ADMIN_ENABLED = "false"`) and drive everything via HTTP or the optional Go CLI/TUI.
-- **Articles, short notes, and static pages:** Titled articles, untitled short notes (`/notes`), and static pages (`/about`, `/now`) from the same endpoint.
-- **Instant unlisted previews:** Publish with `?unlisted=true` to get an unguessable `/u/<token>` preview URL (`X-Robots-Tag: noindex`), then promote to `published` with a single `PATCH`.
-- **Batteries-included reader:** Chronological feed, `/tags/:tag`, `/archive`, SQLite FTS5 `/search`, RSS (`/rss.xml`) & Atom (`/atom.xml`), privacy-friendly server-side view counts, and automatic dark/light mode.
-- **Clean, hackable defaults:** Ships with a neutral black & white theme set in Instrument Serif and Instrument Sans, drop-in CSS themes in `themes/`, per-post CSS, and a 4-file JSX view layer in `src/views/`.
+- **HTTP `POST` publishing** with raw `text/markdown` or `multipart/form-data` (Markdown + local images/audio/video in one atomic request)
+- **Three content types:** titled articles, untitled short notes, and static pages (`/about`, `/now`)
+- **Two visibility states:** `published` and `unlisted` (unguessable `/u/<token>` preview URLs with `noindex`)
+- **Reader features:** unified chronological feed, `/notes`, `/tags/:tag`, `/archive`, `/search` (SQLite FTS5), RSS (`/rss.xml`) & Atom (`/atom.xml`), privacy-friendly server-side view counts, automatic light/dark mode
+- **Customizable styling & templates:** site-wide CSS (`PUT /api/site/css`), per-post CSS (`css:` frontmatter or `PUT /api/posts/:slug/css`), starter CSS themes in `themes/`, and clean JSX templates in `src/views/`
+- **Optional `/admin` dashboard** (can be disabled via `ADMIN_ENABLED = "false"`) for managing posts, site settings, custom CSS, and revocable API tokens
+- **Optional Go CLI & TUI (`cli/`)** for publishing and managing your blog from the terminal
 
 ## Quick Start: Clone & Deploy to Cloudflare
-
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/amecv/pushpin)
 
 Only Node.js and a Cloudflare account are required to deploy the blog (Go/`mise` is only needed if you want to build the optional CLI).
 
@@ -179,7 +175,7 @@ Because Pushpin is designed to be cloned and deployed directly, the view layer i
 
 - `src/views/layout.tsx` — HTML `<head>`, header, navigation, and footer
 - `src/views/pages.tsx` — Feed, Single Post, Notes, Archive, Tags, and Search views
-- `src/views/styles.ts` — CSS design tokens (`--bg`, `--fg`, `--accent`, `--font-serif`, `--font-sans`, `--max-width`, etc.) and base styles
+- `src/views/styles.ts` — CSS design tokens (`--bg`, `--fg`, `--pin-red`, `--font-serif`, `--max-width`, etc.) and base styles
 - `src/views/brand.tsx` — Default pixel pushpin SVG icon and `/icon.svg` favicon (or set `SHOW_BRAND_ICON = "false"` in `wrangler.toml` to hide the header icon)
 
 Edit any of them and run `npm run deploy`.

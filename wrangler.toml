@@ -2,6 +2,10 @@ name = "pushpin"
 main = "src/index.ts"
 compatibility_date = "2026-01-01"
 
+routes = [
+  { pattern = "blog.amec.dev", custom_domain = true }
+]
+
 [dev]
 port = 8790
 
@@ -16,8 +20,7 @@ CORS_ORIGIN = "*"
 [[d1_databases]]
 binding = "DB"
 database_name = "blog-db"
-# Replace with the database_id printed by `npx wrangler d1 create blog-db`
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "028b84c7-9cad-40cb-8500-377f6f1a4ed3"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
