@@ -101,6 +101,7 @@ function readQueryOverrides(c: Context): MetadataOverrides {
     date: q.date,
     unlisted: q.unlisted,
     visibility: q.visibility,
+    type: q.type,
     page: q.page,
     css: q.css,
   };
@@ -118,6 +119,7 @@ function mergeOverrides(
     date: fields.date ?? query.date,
     unlisted: fields.unlisted ?? query.unlisted,
     visibility: fields.visibility ?? query.visibility,
+    type: fields.type ?? query.type,
     page: fields.page ?? query.page,
     css: fields.css ?? query.css,
   };

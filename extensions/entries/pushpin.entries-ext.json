@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "id": "ext-pushpin",
+  "name": "Pushpin Blog",
+  "description": "Publish, sync, promote, and manage Markdown entries directly on your Pushpin blog.",
+  "version": "1.0.0",
+  "author": "@amecv",
+  "css": "",
+  "templates": [
+    {
+      "trigger": "blogpost",
+      "label": "Pushpin blog post",
+      "enabled": true,
+      "useForNewEntry": false,
+      "body": "---\ntitle: {{cursor:Post title}}\ntags: [{{cursor:tag1, tag2}}]\nsummary: {{cursor:One-line summary}}\n---\n\n{{cursor}}\n"
+    }
+  ],
+  "settings": [
+    {
+      "name": "siteUrl",
+      "label": "Blog URL",
+      "type": "text",
+      "placeholder": "https://blog.example.com",
+      "default": "https://blog.example.com"
+    },
+    {
+      "name": "token",
+      "label": "API Token (mb_...)",
+      "type": "password",
+      "placeholder": "mb_...",
+      "default": ""
+    },
+    {
+      "name": "defaultVisibility",
+      "label": "Default visibility",
+      "type": "select",
+      "display": "pills",
+      "options": ["unlisted", "published"],
+      "default": "unlisted"
+    },
+    {
+      "name": "defaultType",
+      "label": "Default post type",
+      "type": "select",
+      "display": "pills",
+      "options": ["auto", "article", "note", "page"],
+      "default": "auto"
+    },
+    {
+      "name": "copyUrlOnPublish",
+      "label": "Copy URL to clipboard on publish",
+      "type": "checkbox",
+      "default": true
+    }
+  ],
+  "allowedDomains": ["blog.example.com"],
+  "commands": [
+    {
+      "id": "cmd-pushpin-publish",
+      "label": "Publish / Sync to Pushpin",
+      "slash": "publish",
+      "trigger": "manual",
+      "enabled": true,
+      "code": "const rawUrl = String(entries.settings.siteUrl || '').trim().replace(/\\/+$/, '');\nconst token = String(entries.settings.token || '').trim();\nif (!rawUrl.startsWith('https://')) {\n  await entries.toast('Set your HTTPS Blog URL in Pushpin extension Options.');\n  return;\n}\nif (!token) {\n  await entries.toast('Set your Pushpin API token in extension Options.');\n  return;\n}\nconst entry = await entries.getEntry();\nif (!entry || !entry.text.trim()) {\n  await entries.toast('Open a non-empty entry to publish.');\n  return;\n}\nconst fm = entry.frontmatter || {};\nconst existingSlug = typeof fm.pushpin_slug === 'string' && fm.pushpin_slug.trim() ? fm.pushpin_slug.trim() : '';\nlet endpoint = `${rawUrl}/api/posts`;\nlet method = 'POST';\nif (existingSlug) {\n  endpoint = `${rawUrl}/api/posts/${encodeURIComponent(existingSlug)}`;\n  method = 'PUT';\n} else {\n  const defaultVis = entries.settings.defaultVisibility === 'published' ? 'published' : 'unlisted';\n  const validTypes = ['auto', 'article', 'note', 'page'];\n  const fmType = typeof fm.type === 'string' && ['article', 'note', 'page'].includes(fm.type.trim().toLowerCase()) ? fm.type.trim().toLowerCase() : '';\n  const defaultType = fmType || (validTypes.includes(String(entries.settings.defaultType)) ? String(entries.settings.defaultType) : 'auto');\n  const form = await entries.prompt({\n    title: 'Publish to Pushpin',\n    description: `Target: ${rawUrl}`,\n    submitLabel: 'Publish',\n    fields: [\n      { name: 'visibility', label: 'Visibility', type: 'select', display: 'pills', options: ['unlisted', 'published'], default: defaultVis },\n      { name: 'type', label: 'Type', type: 'select', display: 'pills', options: ['auto', 'article', 'note', 'page'], default: defaultType },\n      { name: 'slug', label: 'Custom slug (optional)', type: 'text', placeholder: 'Auto-generated from title', default: typeof fm.slug === 'string' ? fm.slug : '' }\n    ]\n  });\n  if (!form) return;\n  const params = [];\n  if (form.visibility === 'unlisted' || form.visibility === 'published') {\n    params.push(`visibility=${encodeURIComponent(form.visibility)}`);\n  }\n  if (form.type === 'article' || form.type === 'note' || form.type === 'page') {\n    params.push(`type=${encodeURIComponent(form.type)}`);\n  }\n  if (typeof form.slug === 'string' && form.slug.trim()) {\n    params.push(`slug=${encodeURIComponent(form.slug.trim())}`);\n  }\n  if (params.length > 0) {\n    endpoint = `${endpoint}?${params.join('&')}`;\n  }\n}\nconst res = await entries.fetch(endpoint, {\n  method,\n  headers: {\n    Authorization: `Bearer ${token}`,\n    'Content-Type': 'text/markdown; charset=utf-8'\n  },\n  body: entry.text\n});\nif (!res.ok || !res.json) {\n  const msg = (res.json && res.json.error) ? res.json.error : `HTTP ${res.status}`;\n  await entries.toast(`Pushpin error: ${msg}`);\n  return;\n}\nconst data = res.json;\nconst liveUrl = data.url || data.unlisted_url || '';\nawait entries.updateFrontmatter({\n  pushpin_id: data.id,\n  pushpin_slug: data.slug,\n  pushpin_status: data.visibility,\n  pushpin_url: liveUrl\n});\nawait entries.setCardStatus(data.visibility === 'published' ? 'Published' : 'Unlisted');\nif (entries.settings.copyUrlOnPublish !== false && liveUrl) {\n  await entries.copyToClipboard(liveUrl);\n}\nawait entries.toast(`${existingSlug ? 'Synced' : 'Published'} (${data.visibility})${liveUrl ? ' · URL copied' : ''}`);"
+    },
+    {
+      "id": "cmd-pushpin-promote",
+      "label": "Promote to Published",
+      "trigger": "manual",
+      "enabled": true,
+      "code": "const rawUrl = String(entries.settings.siteUrl || '').trim().replace(/\\/+$/, '');\nconst token = String(entries.settings.token || '').trim();\nif (!rawUrl.startsWith('https://') || !token) {\n  await entries.toast('Configure Blog URL and API token in Pushpin Options.');\n  return;\n}\nconst entry = await entries.getEntry();\nif (!entry) return;\nconst fm = entry.frontmatter || {};\nconst target = String(fm.pushpin_id || fm.pushpin_slug || '').trim();\nif (!target) {\n  await entries.toast('Publish this entry to Pushpin first.');\n  return;\n}\nconst res = await entries.fetch(`${rawUrl}/api/posts/${encodeURIComponent(target)}`, {\n  method: 'PATCH',\n  headers: { Authorization: `Bearer ${token}` },\n  body: { visibility: 'published' }\n});\nif (!res.ok || !res.json) {\n  const msg = (res.json && res.json.error) ? res.json.error : `HTTP ${res.status}`;\n  await entries.toast(`Pushpin error: ${msg}`);\n  return;\n}\nconst data = res.json;\nconst liveUrl = data.url || '';\nawait entries.updateFrontmatter({\n  pushpin_status: 'published',\n  pushpin_url: liveUrl\n});\nawait entries.setCardStatus('Published');\nif (liveUrl) await entries.copyToClipboard(liveUrl);\nawait entries.toast('Promoted to published · URL copied');"
+    },
+    {
+      "id": "cmd-pushpin-unlist",
+      "label": "Make Unlisted",
+      "trigger": "manual",
+      "enabled": true,
+      "code": "const rawUrl = String(entries.settings.siteUrl || '').trim().replace(/\\/+$/, '');\nconst token = String(entries.settings.token || '').trim();\nif (!rawUrl.startsWith('https://') || !token) {\n  await entries.toast('Configure Blog URL and API token in Pushpin Options.');\n  return;\n}\nconst entry = await entries.getEntry();\nif (!entry) return;\nconst fm = entry.frontmatter || {};\nconst target = String(fm.pushpin_id || fm.pushpin_slug || '').trim();\nif (!target) {\n  await entries.toast('Publish this entry to Pushpin first.');\n  return;\n}\nconst res = await entries.fetch(`${rawUrl}/api/posts/${encodeURIComponent(target)}`, {\n  method: 'PATCH',\n  headers: { Authorization: `Bearer ${token}` },\n  body: { visibility: 'unlisted' }\n});\nif (!res.ok || !res.json) {\n  const msg = (res.json && res.json.error) ? res.json.error : `HTTP ${res.status}`;\n  await entries.toast(`Pushpin error: ${msg}`);\n  return;\n}\nconst data = res.json;\nconst previewUrl = data.unlisted_url || '';\nawait entries.updateFrontmatter({\n  pushpin_status: 'unlisted',\n  pushpin_url: previewUrl\n});\nawait entries.setCardStatus('Unlisted');\nif (previewUrl) await entries.copyToClipboard(previewUrl);\nawait entries.toast('Moved to unlisted · Preview URL copied');"
+    },
+    {
+      "id": "cmd-pushpin-copy-url",
+      "label": "Copy Pushpin URL",
+      "trigger": "manual",
+      "enabled": true,
+      "code": "const entry = await entries.getEntry();\nif (!entry) return;\nconst fm = entry.frontmatter || {};\nconst url = typeof fm.pushpin_url === 'string' ? fm.pushpin_url.trim() : '';\nif (!url) {\n  await entries.toast('No Pushpin URL found on this entry.');\n  return;\n}\nawait entries.copyToClipboard(url);\nawait entries.toast('Copied Pushpin URL');"
+    },
+    {
+      "id": "cmd-pushpin-delete",
+      "label": "Remove from Pushpin",
+      "trigger": "manual",
+      "enabled": true,
+      "code": "const rawUrl = String(entries.settings.siteUrl || '').trim().replace(/\\/+$/, '');\nconst token = String(entries.settings.token || '').trim();\nif (!rawUrl.startsWith('https://') || !token) {\n  await entries.toast('Configure Blog URL and API token in Pushpin Options.');\n  return;\n}\nconst entry = await entries.getEntry();\nif (!entry) return;\nconst fm = entry.frontmatter || {};\nconst target = String(fm.pushpin_id || fm.pushpin_slug || '').trim();\nif (!target) {\n  await entries.toast('This entry is not linked to a Pushpin post.');\n  return;\n}\nconst ok = await entries.prompt({\n  title: 'Remove post from Pushpin?',\n  description: `Deletes /${fm.pushpin_slug || target} from ${rawUrl}. Your local entry stays intact.`,\n  submitLabel: 'Remove',\n  fields: [\n    { name: 'confirm', label: 'Yes, delete the remote blog post', type: 'checkbox', default: false }\n  ]\n});\nif (!ok || !ok.confirm) return;\nconst res = await entries.fetch(`${rawUrl}/api/posts/${encodeURIComponent(target)}`, {\n  method: 'DELETE',\n  headers: { Authorization: `Bearer ${token}` }\n});\nif (!res.ok && res.status !== 404) {\n  const msg = (res.json && res.json.error) ? res.json.error : `HTTP ${res.status}`;\n  await entries.toast(`Pushpin error: ${msg}`);\n  return;\n}\nawait entries.updateFrontmatter({\n  pushpin_id: null,\n  pushpin_slug: null,\n  pushpin_status: null,\n  pushpin_url: null\n});\nawait entries.setCardStatus(null);\nawait entries.toast('Removed from Pushpin');"
+    }
+  ],
+  "cardTypes": [
+    {
+      "id": "pushpin",
+      "label": "Pushpin",
+      "enabled": true,
+      "priority": 20,
+      "matchMode": "any",
+      "match": {
+        "frontmatter": {
+          "pushpin_status": ["published", "unlisted"]
+        }
+      },
+      "icon": {
+        "viewBox": "0 0 16 16",
+        "paths": [
+          "M5 2h6",
+          "M6 2v4l-2 3h8l-2-3V2",
+          "M8 9v5"
+        ]
+      },
+      "actions": [
+        {
+          "label": "Sync",
+          "commandId": "cmd-pushpin-publish",
+          "placement": "both"
+        },
+        {
+          "label": "Copy URL",
+          "commandId": "cmd-pushpin-copy-url",
+          "placement": "both"
+        },
+        {
+          "label": "Promote",
+          "commandId": "cmd-pushpin-promote",
+          "placement": "editor"
+        },
+        {
+          "label": "Remove",
+          "commandId": "cmd-pushpin-delete",
+          "placement": "editor"
+        }
+      ]
+    }
+  ]
+}
