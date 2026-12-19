@@ -1,0 +1,62 @@
+/*
+ * Pushpin Starter Theme: Minimal
+ * High-contrast neutral monochrome with clean system sans typography.
+ * Apply with:
+ *   ./cli/pushpin css ./themes/minimal.css
+ *   or: curl -X PUT <url>/api/site/css -H "Authorization: Bearer <token>" -H "Content-Type: text/css" --data-binary @themes/minimal.css
+ */
+
+:root {
+  --bg: #0c0c0d;
+  --surface: #141416;
+  --surface-2: #1c1c1f;
+  --surface-hover: #222226;
+  --dot-color: transparent;
+
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+
+  --pin-red: #e4e4e7;
+  --pin-red-bright: #ffffff;
+  --pin-red-solid: #d4d4d8;
+  --heading-accent: #f4f4f5;
+  --link: #e4e4e7;
+  --selection-bg: rgba(255, 255, 255, 0.18);
+
+  --font-serif: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-brand: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --max-width: 65ch;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f7f8;
+    --surface-2: #ececef;
+    --surface-hover: #f0f0f2;
+    --header-bg: rgba(255, 255, 255, 0.9);
+    --dot-color: transparent;
+
+    --fg: #111113;
+    --muted: #52525b;
+    --faint: #71717a;
+
+    --pin-red: #18181b;
+    --pin-red-bright: #09090b;
+    --pin-red-solid: #27272a;
+    --heading-accent: #111113;
+    --link: #111113;
+    --selection-bg: rgba(0, 0, 0, 0.12);
+  }
+}
+
+body {
+  background-image: none;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

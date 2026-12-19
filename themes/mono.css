@@ -1,0 +1,60 @@
+/*
+ * Pushpin Starter Theme: Mono
+ * Monospace notebook aesthetic with restrained emerald accents.
+ * Apply with:
+ *   ./cli/pushpin css ./themes/mono.css
+ *   or: curl -X PUT <url>/api/site/css -H "Authorization: Bearer <token>" -H "Content-Type: text/css" --data-binary @themes/mono.css
+ */
+
+:root {
+  --bg: #0b0e0d;
+  --surface: #111614;
+  --surface-2: #171f1c;
+  --surface-hover: #1d2723;
+  --header-bg: rgba(11, 14, 13, 0.88);
+
+  --fg: #e6eeea;
+  --muted: #8ea198;
+  --faint: #677870;
+
+  --pin-red: #34d399;
+  --pin-red-bright: #6ee7b7;
+  --pin-red-solid: #059669;
+  --heading-accent: #34d399;
+  --link: #6ee7b7;
+  --selection-bg: rgba(52, 211, 153, 0.22);
+
+  --font-serif: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-sans: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-brand: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --max-width: 70ch;
+  --radius: 4px;
+  --radius-sm: 3px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8f7;
+    --surface: #edf2ef;
+    --surface-2: #e1e9e4;
+    --surface-hover: #e6ede9;
+    --header-bg: rgba(246, 248, 247, 0.9);
+
+    --fg: #111915;
+    --muted: #4b5d54;
+    --faint: #63756c;
+
+    --pin-red: #047857;
+    --pin-red-bright: #059669;
+    --pin-red-solid: #065f46;
+    --heading-accent: #047857;
+    --link: #047857;
+    --selection-bg: rgba(4, 120, 87, 0.16);
+  }
+}
+
+body {
+  font-size: 0.94rem;
+}

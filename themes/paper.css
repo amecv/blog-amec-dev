@@ -1,0 +1,85 @@
+/*
+ * Pushpin Starter Theme: Paper
+ * Warm editorial serif palette inspired by printed essays.
+ * Apply with:
+ *   ./cli/pushpin css ./themes/paper.css
+ *   or: curl -X PUT <url>/api/site/css -H "Authorization: Bearer <token>" -H "Content-Type: text/css" --data-binary @themes/paper.css
+ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #faf8f3;
+  --surface: #f2eee6;
+  --surface-2: #e7e1d5;
+  --surface-hover: #ebe6dc;
+  --header-bg: rgba(250, 248, 243, 0.9);
+  --code-bg: rgba(28, 25, 23, 0.05);
+
+  --border: rgba(28, 25, 23, 0.12);
+  --border-strong: rgba(28, 25, 23, 0.24);
+  --dot-color: transparent;
+
+  --fg: #1c1917;
+  --muted: #57534e;
+  --faint: #78716c;
+
+  --pin-red: #9a3412;
+  --pin-red-bright: #c2410c;
+  --pin-red-solid: #7c2d12;
+  --heading-accent: #1c1917;
+
+  --accent: #1c1917;
+  --accent-ink: #faf8f3;
+  --accent-hover: #292524;
+  --link: #9a3412;
+  --selection-bg: rgba(154, 52, 18, 0.16);
+
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-brand: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --max-width: 64ch;
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #161412;
+    --surface: #1e1b18;
+    --surface-2: #27231f;
+    --surface-hover: #2d2823;
+    --header-bg: rgba(22, 20, 18, 0.9);
+    --code-bg: rgba(250, 248, 243, 0.06);
+
+    --border: rgba(250, 248, 243, 0.10);
+    --border-strong: rgba(250, 248, 243, 0.20);
+
+    --fg: #ede8df;
+    --muted: #a8a29e;
+    --faint: #78716c;
+
+    --pin-red: #e07a5f;
+    --pin-red-bright: #f29479;
+    --pin-red-solid: #c45d43;
+    --heading-accent: #ede8df;
+
+    --accent: #ede8df;
+    --accent-ink: #161412;
+    --accent-hover: #d6d0c4;
+    --link: #e07a5f;
+    --selection-bg: rgba(224, 122, 95, 0.24);
+  }
+}
+
+body {
+  background-image: none;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.site-brand {
+  font-style: italic;
+  font-size: 1.25rem;
+}

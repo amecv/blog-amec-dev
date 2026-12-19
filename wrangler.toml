@@ -1,0 +1,25 @@
+name = "pushpin"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[dev]
+port = 8790
+
+[vars]
+SITE_ID = "default"
+ADMIN_ENABLED = "true"
+# Set to "false" to hide the default pixel pushpin icon in the site header
+SHOW_BRAND_ICON = "true"
+# Comma-separated allowed origins for /api/* CORS (or "*" for any origin)
+CORS_ORIGIN = "*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blog-db"
+# Replace with the database_id printed by `npx wrangler d1 create blog-db`
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "blog-media"

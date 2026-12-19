@@ -1,0 +1,1 @@
+ALTER TABLE posts ADD COLUMN custom_css TEXT NOT NULL DEFAULT '';
