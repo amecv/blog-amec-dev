@@ -184,6 +184,15 @@ Because Pushpin is designed to be cloned and deployed directly, the view layer i
 
 Edit any of them and run `npm run deploy`.
 
+## Entries Extension (`extensions/entries/`)
+
+Pushpin ships with a ready-to-import [Entries Lab](https://entries.cc) extension at `extensions/entries/pushpin.entries-ext.json` so you can publish, update, promote, and remove blog posts directly from Entries.
+
+1. Replace `"blog.example.com"` in `allowedDomains` (and `settings[0].default`) with your own blog hostname.
+2. In Entries, enable **Settings → Services → Entries Lab**, then import `pushpin.entries-ext.json` under **Settings → Extensions**.
+3. Toggle **Pushpin Blog** on, open its **Options**, and enter your **Blog URL** and a scoped **API Token** (`mb_...`).
+4. Use `/publish` (or the Command Palette) to publish or sync the active entry — Pushpin writes `pushpin_id`, `pushpin_slug`, `pushpin_status`, and `pushpin_url` back to frontmatter so future runs update the post in place and Entries shows a custom **Pushpin** card badge with quick actions.
+
 ## Optional `/admin` Dashboard
 
 Visit `/admin` and sign in with `ADMIN_TOKEN` to manage posts, toggle `published` / `unlisted`, edit site settings & custom CSS, or issue named revocable API tokens (`mb_...`) for day-to-day publishing.
