@@ -3,7 +3,7 @@
   "id": "ext-pushpin",
   "name": "Pushpin Blog",
   "description": "Publish, sync, promote, and manage Markdown entries directly on your Pushpin blog.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "@amecv",
   "css": "",
   "templates": [
@@ -94,8 +94,8 @@
   ],
   "cardTypes": [
     {
-      "id": "pushpin",
-      "label": "Pushpin",
+      "id": "blog-post",
+      "label": "Blog Post",
       "enabled": true,
       "priority": 20,
       "matchMode": "any",
@@ -137,8 +137,8 @@
       ]
     },
     {
-      "id": "pushpin-unlisted",
-      "label": "Pushpin · Unlisted",
+      "id": "blog-post-unlisted",
+      "label": "Blog Post · Unlisted",
       "enabled": true,
       "priority": 21,
       "matchMode": "any",
